@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal developer portfolio of Sakthivadivelan N — Computer Science Engineering Student and Aspiring Full Stack Developer.">
+  <title>Sakthivadivelan N | Developer Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Sakthivadivelan N Home">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span>SAKTHIVADIVELAN N</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+        <a class="nav-link is-active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <a class="nav-link" href="experience.html">Experience</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero / Home -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content" data-reveal>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            B.E Computer Science &amp; Engineering
+          </span>
+          <h1 class="hero-name" id="hero-title">SAKTHIVADIVELAN N</h1>
+          <p class="hero-role">Computer Science Engineering Student | Aspiring Full Stack Developer</p>
+          <p class="hero-summary">
+            Computer Science Engineering student with a strong interest in Full Stack Development,
+            Java, and problem-solving. Skilled in building web applications and exploring AI-driven
+            solutions. Passionate about learning new technologies, developing practical projects, and
+            creating innovative software solutions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact">Contact Me</a>
+            <a class="btn btn--secondary" href="#projects">View Projects</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Dharapuram, Tiruppur
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <a href="mailto:sakthivadivelann@gmail.com">sakthivadivelann@gmail.com</a>
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="tel:+919952722531">+91 9952722531</a>
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-profile" data-reveal aria-label="Profile image area">
+          <!-- To display a real photograph, place your portrait in assets/images/ and replace the placeholder container below with an img element. -->
+          <div class="profile-frame">
+            <div class="profile-placeholder">
+              <div class="profile-monogram" aria-hidden="true">SN</div>
+              <p class="profile-placeholder-title">Sakthivadivelan N</p>
+              <p class="profile-placeholder-note">
+                Profile photograph slot reserved. Add a genuine portrait to
+                <code>assets/images/</code> when available.
+              </p>
+            </div>
+            <div class="profile-caption">
+              <span>CSE Undergraduate</span>
+              <span>2024 – Present</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: About Me -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title" id="about-title">Background &amp; Engineering Focus</h2>
+          <p class="section-subtitle">
+            Building strong computer science fundamentals while applying them to practical web development.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose" data-reveal>
+            <p>
+              I am <strong>Sakthivadivelan N</strong>, currently pursuing a <strong>B.E in Computer Science
+              and Engineering</strong> at Excel Engineering College (Autonomous). My academic foundation
+              centers on programming, core software engineering concepts, and structured problem solving.
+            </p>
+            <p>
+              During my internship as a <strong>Full Stack Web Developer Intern at Vishnorex Technologies Pvt. Ltd.</strong>,
+              I gained practical exposure to building web applications through hands-on training,
+              development assignments, and real-world engineering tasks.
+            </p>
+            <p>
+              My career goal is to grow into a dependable Full Stack Developer capable of designing clean,
+              maintainable web applications and exploring <strong>AI-driven software solutions</strong>
+              grounded in strong Java, Python, and web fundamentals.
+            </p>
+            <div class="section-actions">
+              <a class="btn btn--secondary btn--sm" href="about.html">Read Full Profile</a>
+            </div>
+          </div>
+
+          <div class="about-highlights" data-reveal>
+            <div class="highlight-item">
+              <div class="highlight-label">Degree Program</div>
+              <div class="highlight-value">B.E – Computer Science and Engineering</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-label">Institution</div>
+              <div class="highlight-value">Excel Engineering College (Autonomous)</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-label">Internship Experience</div>
+              <div class="highlight-value">Full Stack Web Developer Intern — Vishnorex Technologies Pvt. Ltd.</div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-label">Base Location</div>
+              <div class="highlight-value">Dharapuram, Tiruppur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Technical Expertise -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">02 / Technical Expertise</span>
+          <h2 class="section-title" id="skills-title">Skills &amp; Professional Competencies</h2>
+          <p class="section-subtitle">
+            Core programming languages, web technologies, developer tools, and collaborative strengths.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="card" data-reveal>
+            <h3 class="skill-group-title">Technical Skills</h3>
+            <p class="skill-group-desc">Technologies and tools used across coursework, certifications, and internship tasks.</p>
+
+            <div class="skill-categories">
+              <div>
+                <div class="skill-category-label">Languages &amp; Web Technologies</div>
+                <div class="skill-pills">
+                  <span class="skill-pill">Java</span>
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">HTML5</span>
+                  <span class="skill-pill">CSS3</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-category-label">Version Control &amp; Development Tools</div>
+                <div class="skill-pills">
+                  <span class="skill-pill">Git</span>
+                  <span class="skill-pill">GitHub</span>
+                  <span class="skill-pill">Visual Studio Code</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-category-label">Productivity Software</div>
+                <div class="skill-pills">
+                  <span class="skill-pill">Microsoft Excel</span>
+                  <span class="skill-pill">Microsoft PowerPoint</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-reveal>
+            <h3 class="skill-group-title">Soft Skills</h3>
+            <p class="skill-group-desc">Interpersonal and analytical habits applied in team and project environments.</p>
+            <ul class="soft-skills-list">
+              <li class="soft-skill-item">
+                <span class="soft-skill-marker" aria-hidden="true"></span>
+                Teamwork
+              </li>
+              <li class="soft-skill-item">
+                <span class="soft-skill-marker" aria-hidden="true"></span>
+                Critical Thinking
+              </li>
+              <li class="soft-skill-item">
+                <span class="soft-skill-marker" aria-hidden="true"></span>
+                Problem Solving
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Featured Projects -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">03 / Featured Projects</span>
+          <h2 class="section-title" id="projects-title">Selected Engineering Work</h2>
+          <p class="section-subtitle">
+            Verified project entries will be published here once final project descriptions, repositories, and screenshots are supplied.
+          </p>
+        </div>
+
+        <div class="status-banner" data-reveal>
+          <svg class="status-banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <p class="status-banner-title">Project Details Pending Verification</p>
+            <p class="status-banner-text">
+              Placeholder résumé text has been intentionally omitted. Each card below is structured to display verified project titles, summaries, technology stacks, screenshots, GitHub links, and live demos once provided.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card project-card" data-reveal>
+            <div class="project-media">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+              <span class="project-media-label">Screenshot Pending</span>
+            </div>
+            <div class="project-body">
+              <span class="project-status-tag">Unpublished Entry</span>
+              <h3 class="project-title">Project Slot 01 — Awaiting Verified Details</h3>
+              <p class="project-desc">
+                Project summary will be published when genuine project documentation and repository information are supplied.
+              </p>
+              <div class="project-tech-list">
+                <span class="tech-tag">Technologies Pending</span>
+              </div>
+              <div class="project-links">
+                <span class="btn btn--secondary btn--sm btn--disabled" aria-disabled="true">GitHub Repository</span>
+                <span class="btn btn--secondary btn--sm btn--disabled" aria-disabled="true">Live Demo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card" data-reveal>
+            <div class="project-media">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+              <span class="project-media-label">Screenshot Pending</span>
+            </div>
+            <div class="project-body">
+              <span class="project-status-tag">Unpublished Entry</span>
+              <h3 class="project-title">Project Slot 02 — Awaiting Verified Details</h3>
+              <p class="project-desc">
+                Project summary will be published when genuine project documentation and repository information are supplied.
+              </p>
+              <div class="project-tech-list">
+                <span class="tech-tag">Technologies Pending</span>
+              </div>
+              <div class="project-links">
+                <span class="btn btn--secondary btn--sm btn--disabled" aria-disabled="true">GitHub Repository</span>
+                <span class="btn btn--secondary btn--sm btn--disabled" aria-disabled="true">Live Demo</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-actions" data-reveal>
+          <a class="btn btn--secondary btn--sm" href="projects.html">Open Projects Page</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: GitHub Contributions -->
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">04 / GitHub Contributions</span>
+          <h2 class="section-title" id="github-title">Source Code &amp; Activity</h2>
+          <p class="section-subtitle">
+            Dedicated overview for GitHub profile access, contribution history, and repository statistics.
+          </p>
+        </div>
+
+        <div class="github-grid">
+          <div class="card" data-reveal>
+            <h3 class="github-panel-title">GitHub Profile &amp; Repositories</h3>
+            <p class="github-panel-text">
+              A verified GitHub profile URL has not been supplied yet. Once provided, this panel will link directly to active repositories, commit history, and open-source contributions.
+            </p>
+            <span class="btn btn--secondary btn--sm btn--disabled" aria-disabled="true">GitHub Profile URL Pending</span>
+          </div>
+
+          <div class="card" data-reveal>
+            <h3 class="github-panel-title">Verified Statistics</h3>
+            <p class="github-panel-text">
+              Metrics are never fabricated; figures appear only after connecting genuine profile data.
+            </p>
+            <div class="github-stat-list">
+              <div class="github-stat-box">
+                <div class="github-stat-value">—</div>
+                <div class="github-stat-label">Repositories</div>
+              </div>
+              <div class="github-stat-box">
+                <div class="github-stat-value">—</div>
+                <div class="github-stat-label">Contributions</div>
+              </div>
+              <div class="github-stat-box">
+                <div class="github-stat-value">—</div>
+                <div class="github-stat-label">Followers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Certifications -->
+    <section class="section section--alt" id="certifications" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">05 / Certifications</span>
+          <h2 class="section-title" id="certifications-title">Verified Courses &amp; Credentials</h2>
+          <p class="section-subtitle">
+            Academic and cloud credentials completed alongside my Computer Science Engineering studies.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card--interactive cert-card" data-reveal>
+            <div>
+              <div class="cert-top">
+                <span class="cert-issuer">NPTEL</span>
+                <span class="cert-score">Score: 81%</span>
+              </div>
+              <h3 class="cert-title" style="margin-top: 14px;">Programming in Java</h3>
+            </div>
+            <div class="cert-meta">Object-oriented programming and core Java certification</div>
+          </article>
+
+          <article class="card card--interactive cert-card" data-reveal>
+            <div>
+              <div class="cert-top">
+                <span class="cert-issuer">NPTEL</span>
+                <span class="cert-score">Score: 72%</span>
+              </div>
+              <h3 class="cert-title" style="margin-top: 14px;">Introduction to Industry 4.0 and Industrial Internet of Things</h3>
+            </div>
+            <div class="cert-meta">Connected industrial systems and IoT fundamentals</div>
+          </article>
+
+          <article class="card card--interactive cert-card" data-reveal>
+            <div>
+              <div class="cert-top">
+                <span class="cert-issuer">AWS</span>
+                <span class="cert-score">Completed</span>
+              </div>
+              <h3 class="cert-title" style="margin-top: 14px;">Fundamentals of Machine Learning and Artificial Intelligence</h3>
+            </div>
+            <div class="cert-meta">Foundational ML and AI concepts on cloud platforms</div>
+          </article>
+
+          <article class="card card--interactive cert-card" data-reveal>
+            <div>
+              <div class="cert-top">
+                <span class="cert-issuer">NPTEL</span>
+                <span class="cert-score">Score: 54%</span>
+              </div>
+              <h3 class="cert-title" style="margin-top: 14px;">Natural Language Processing</h3>
+            </div>
+            <div class="cert-meta">Text processing and language modeling fundamentals</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Areas of Interest -->
+    <section class="section" id="interests" aria-labelledby="interests-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">06 / Areas of Interest</span>
+          <h2 class="section-title" id="interests-title">Core Domains of Focus</h2>
+          <p class="section-subtitle">
+            Primary engineering tracks I actively study and practice through projects and coursework.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card card--interactive interest-card" data-reveal>
+            <div class="interest-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="interest-title">Full Stack Web Development</h3>
+            <p class="interest-desc">Designing responsive interfaces and structured end-to-end web applications.</p>
+          </article>
+
+          <article class="card card--interactive interest-card" data-reveal>
+            <div class="interest-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+              </svg>
+            </div>
+            <h3 class="interest-title">Java and Data Structures</h3>
+            <p class="interest-desc">Applying object-oriented design and foundational data structures in Java.</p>
+          </article>
+
+          <article class="card card--interactive interest-card" data-reveal>
+            <div class="interest-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="interest-title">Problem Solving</h3>
+            <p class="interest-desc">Breaking down logical challenges systematically to write clear, reliable code.</p>
+          </article>
+
+          <article class="card card--interactive interest-card" data-reveal>
+            <div class="interest-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+              </svg>
+            </div>
+            <h3 class="interest-title">AI-Driven Applications</h3>
+            <p class="interest-desc">Exploring practical machine learning and NLP integrations for modern software.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Professional Experience -->
+    <section class="section section--alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">07 / Professional Experience</span>
+          <h2 class="section-title" id="experience-title">Internship &amp; Practical Training</h2>
+          <p class="section-subtitle">
+            Applied industry exposure gained through structured full stack development assignments.
+          </p>
+        </div>
+
+        <article class="card experience-card" data-reveal>
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Full Stack Web Developer Intern</h3>
+              <p class="exp-company">Vishnorex Technologies Pvt. Ltd.</p>
+            </div>
+            <span class="exp-badge">Internship</span>
+          </div>
+          <ul class="exp-list">
+            <li>
+              Gained practical experience in Full Stack Web Development through hands-on training and development assignments.
+            </li>
+            <li>
+              Strengthened technical skills by applying web development concepts, solving problems, and completing real-world development tasks.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 9: Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">08 / Education</span>
+          <h2 class="section-title" id="education-title">Academic Timeline</h2>
+          <p class="section-subtitle">
+            Formal education from secondary schooling through my current undergraduate engineering degree.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item" data-reveal>
+            <div class="card">
+              <div class="edu-top">
+                <h3 class="edu-degree">B.E - Computer Science and Engineering</h3>
+                <span class="edu-period">2024 - Present</span>
+              </div>
+              <p class="edu-school">Excel Engineering College (Autonomous)</p>
+              <p class="edu-score">Undergraduate Engineering Program</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal>
+            <div class="card">
+              <div class="edu-top">
+                <h3 class="edu-degree">Higher Secondary Education</h3>
+                <span class="edu-period">2023 - 2024</span>
+              </div>
+              <p class="edu-school">Model Higher Secondary School</p>
+              <p class="edu-score">HSC Percentage: 73%</p>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal>
+            <div class="card">
+              <div class="edu-top">
+                <h3 class="edu-degree">Secondary Education</h3>
+                <span class="edu-period">2022 - 2023</span>
+              </div>
+              <p class="edu-school">Government Higher Secondary School</p>
+              <p class="edu-score">SSLC Percentage: 56%</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="section-actions" data-reveal>
+          <a class="btn btn--secondary btn--sm" href="experience.html">View Experience &amp; Education Page</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Contact -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">09 / Contact</span>
+          <h2 class="section-title" id="contact-title">Get in Touch</h2>
+          <p class="section-subtitle">
+            Open to internships, collaborative software projects, and entry-level developer opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards" data-reveal>
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Name</div>
+                <div class="contact-value">Sakthivadivelan N</div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                  <a href="mailto:sakthivadivelann@gmail.com">sakthivadivelann@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">
+                  <a href="tel:+919952722531">+91 9952722531</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Dharapuram, Tiruppur</div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value">Sakthivadivelan N</div>
+                <div class="contact-sub">Profile URL unpublished until verified link is provided.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-reveal>
+            <form class="contact-form" data-contact-form novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-label" for="home-name">Your Name</label>
+                  <input class="form-input" id="home-name" name="name" type="text" autocomplete="name" required placeholder="Enter your full name">
+                  <span class="form-error" data-error-for="home-name" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="home-email">Your Email</label>
+                  <input class="form-input" id="home-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                  <span class="form-error" data-error-for="home-email" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="home-subject">Subject</label>
+                <input class="form-input" id="home-subject" name="subject" type="text" required placeholder="Internship / Project inquiry">
+                <span class="form-error" data-error-for="home-subject" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="home-message">Message</label>
+                <textarea class="form-textarea" id="home-message" name="message" required placeholder="Write your message here..."></textarea>
+                <span class="form-error" data-error-for="home-message" aria-live="polite"></span>
+              </div>
+
+              <p class="form-note">
+                This portfolio runs purely on static HTML, CSS, and JavaScript with no backend server. Submitting opens your email client addressed to sakthivadivelann@gmail.com.
+              </p>
+
+              <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Compose Email</button>
+                <button class="btn btn--secondary" type="button" data-copy-email="sakthivadivelann@gmail.com">Copy Email Address</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 11: Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">SAKTHIVADIVELAN N</p>
+          <p class="footer-desc">
+            Computer Science Engineering Student and Aspiring Full Stack Developer focused on Java, web technologies, and practical software solutions.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Navigation</p>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Projects</p>
+          <ul class="footer-list">
+            <li><a href="projects.html">Projects Overview</a></li>
+            <li><span class="footer-muted">Verified project links pending</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Contact</p>
+          <ul class="footer-list">
+            <li><a href="mailto:sakthivadivelann@gmail.com">sakthivadivelann@gmail.com</a></li>
+            <li><a href="tel:+919952722531">+91 9952722531</a></li>
+            <li><span class="footer-muted">Dharapuram, Tiruppur</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> Sakthivadivelan N. All rights reserved.</p>
+        <p>Built with HTML5, CSS3 &amp; Vanilla JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
