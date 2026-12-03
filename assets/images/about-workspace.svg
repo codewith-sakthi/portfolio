@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" role="img" aria-label="Software engineering workspace illustration">
+  <rect width="640" height="460" rx="16" fill="#0F172A"/>
+  <rect x="28" y="28" width="584" height="404" rx="12" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+  <!-- Window Bar -->
+  <rect x="28" y="28" width="584" height="42" rx="12" fill="#0F172A"/>
+  <rect x="28" y="56" width="584" height="14" fill="#0F172A"/>
+  <circle cx="56" cy="49" r="6" fill="#EF4444"/>
+  <circle cx="78" cy="49" r="6" fill="#F59E0B"/>
+  <circle cx="100" cy="49" r="6" fill="#22C55E"/>
+  <text x="132" y="53" fill="#94A3B8" font-family="Consolas, monospace" font-size="13">sakthi-portfolio — Visual Studio Code</text>
+  <!-- Sidebar -->
+  <rect x="28" y="70" width="142" height="362" fill="#162032"/>
+  <line x1="170" y1="70" x2="170" y2="432" stroke="#334155" stroke-width="1.5"/>
+  <text x="48" y="102" fill="#64748B" font-family="Consolas, monospace" font-size="11" font-weight="bold">EXPLORER</text>
+  <rect x="42" y="118" width="114" height="24" rx="4" fill="#1E293B"/>
+  <text x="52" y="134" fill="#60A5FA" font-family="Consolas, monospace" font-size="12">Main.java</text>
+  <text x="52" y="162" fill="#CBD5E1" font-family="Consolas, monospace" font-size="12">index.html</text>
+  <text x="52" y="186" fill="#CBD5E1" font-family="Consolas, monospace" font-size="12">style.css</text>
+  <text x="52" y="210" fill="#CBD5E1" font-family="Consolas, monospace" font-size="12">app.py</text>
+  <!-- Code Lines -->
+  <text x="196" y="110" fill="#64748B" font-family="Consolas, monospace" font-size="13">01</text>
+  <text x="228" y="110" fill="#93C5FD" font-family="Consolas, monospace" font-size="13">public class</text>
+  <text x="332" y="110" fill="#FDE047" font-family="Consolas, monospace" font-size="13">Engineer</text>
+  <text x="404" y="110" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">{</text>
+
+  <text x="196" y="138" fill="#64748B" font-family="Consolas, monospace" font-size="13">02</text>
+  <text x="246" y="138" fill="#93C5FD" font-family="Consolas, monospace" font-size="13">String</text>
+  <text x="302" y="138" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">name =</text>
+  <text x="358" y="138" fill="#86EFAC" font-family="Consolas, monospace" font-size="13">"Sakthivadivelan N"</text>
+  <text x="514" y="138" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">;</text>
+
+  <text x="196" y="166" fill="#64748B" font-family="Consolas, monospace" font-size="13">03</text>
+  <text x="246" y="166" fill="#93C5FD" font-family="Consolas, monospace" font-size="13">String</text>
+  <text x="302" y="166" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">role =</text>
+  <text x="358" y="166" fill="#86EFAC" font-family="Consolas, monospace" font-size="13">"Full Stack Dev"</text>
+  <text x="490" y="166" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">;</text>
+
+  <text x="196" y="194" fill="#64748B" font-family="Consolas, monospace" font-size="13">04</text>
+  <text x="246" y="194" fill="#93C5FD" font-family="Consolas, monospace" font-size="13">String[]</text>
+  <text x="318" y="194" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">stack = {</text>
+  <text x="394" y="194" fill="#86EFAC" font-family="Consolas, monospace" font-size="13">"Java", "Python", "Web"</text>
+  <text x="576" y="194" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">};</text>
+
+  <text x="196" y="222" fill="#64748B" font-family="Consolas, monospace" font-size="13">05</text>
+  <text x="228" y="222" fill="#F8FAFC" font-family="Consolas, monospace" font-size="13">}</text>
+
+  <!-- Terminal Panel -->
+  <rect x="170" y="268" width="442" height="164" fill="#0F172A"/>
+  <line x1="170" y1="268" x2="612" y2="268" stroke="#334155" stroke-width="1.5"/>
+  <text x="196" y="294" fill="#64748B" font-family="Consolas, monospace" font-size="11" font-weight="bold">TERMINAL</text>
+  <text x="196" y="324" fill="#60A5FA" font-family="Consolas, monospace" font-size="13">$ git status</text>
+  <text x="196" y="350" fill="#CBD5E1" font-family="Consolas, monospace" font-size="13">On branch main — github.com/codewith-sakthi</text>
+  <text x="196" y="378" fill="#22C55E" font-family="Consolas, monospace" font-size="13">✓ Ready to build clean, scalable software</text>
+</svg>

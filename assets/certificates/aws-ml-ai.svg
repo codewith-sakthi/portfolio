@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="AWS Fundamentals of Machine Learning and Artificial Intelligence certificate preview">
+  <rect width="400" height="250" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="380" height="230" rx="6" fill="#FFFBEB" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="16" y="16" width="368" height="218" rx="4" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+  <!-- Top Header Strip -->
+  <rect x="16" y="16" width="368" height="40" fill="#0F172A"/>
+  <text x="32" y="41" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">AWS TRAINING &amp; CERTIFICATION</text>
+  <!-- Body -->
+  <text x="200" y="82" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5">CERTIFICATE OF COMPLETION</text>
+  <text x="200" y="108" text-anchor="middle" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800">SAKTHIVADIVELAN N</text>
+  <line x1="110" y1="116" x2="290" y2="116" stroke="#D97706" stroke-width="1.5"/>
+  <text x="200" y="136" text-anchor="middle" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="10">has completed the cloud fundamentals course</text>
+  <text x="200" y="156" text-anchor="middle" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Fundamentals of Machine Learning</text>
+  <text x="200" y="173" text-anchor="middle" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">and Artificial Intelligence</text>
+  <!-- Badge -->
+  <circle cx="332" cy="198" r="20" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="332" y="202" text-anchor="middle" fill="#92400E" font-family="Consolas, monospace" font-size="10" font-weight="800">AWS</text>
+  <line x1="42" y1="204" x2="146" y2="204" stroke="#94A3B8" stroke-width="1"/>
+  <text x="94" y="218" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="9">AWS Cloud Credential</text>
+</svg>

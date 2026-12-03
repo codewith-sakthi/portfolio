@@ -78,6 +78,7 @@
           <span>Experience</span>
         </nav>
         <h1 class="page-title">Experience, Education &amp; Certifications</h1>
+        <div class="section-accent-bar" aria-hidden="true"></div>
         <p class="page-lead">
           A verified record of my industry internship, academic timeline, and technical certifications.
         </p>
@@ -158,57 +159,93 @@
     <section class="section section--alt" aria-labelledby="cert-page-title">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="section-eyebrow">Certifications</span>
-          <h2 class="section-title" id="cert-page-title">Courses &amp; Credentials</h2>
+          <h2 class="section-title" id="cert-page-title">Certifications</h2>
+          <div class="section-accent-bar" aria-hidden="true"></div>
           <p class="section-subtitle">
-            Certificate images can be placed in <code>assets/certificates/</code> and linked directly to these cards when supplied.
+            Recognitions and credentials from academic and cloud institutions. Click any card to preview or replace the files in <code>assets/certificates/</code> with scanned certificates.
           </p>
         </div>
 
-        <div class="grid-2">
-          <article class="card card--interactive cert-card" data-reveal>
-            <div>
-              <div class="cert-top">
-                <span class="cert-issuer">NPTEL</span>
-                <span class="cert-score">Score: 81%</span>
+        <div class="cert-carousel" data-cert-carousel data-reveal>
+          <div class="cert-track" data-cert-track>
+            <button
+              class="cert-card"
+              type="button"
+              data-cert-card
+              data-cert-src="assets/certificates/nptel-java.svg"
+              data-cert-title="Programming in Java"
+              data-cert-meta="NPTEL · Score: 81%"
+            >
+              <div class="cert-thumb">
+                <img src="assets/certificates/nptel-java.svg" alt="NPTEL Programming in Java certificate">
               </div>
               <h3 class="cert-title">Programming in Java</h3>
-            </div>
-            <div class="cert-meta">Object-oriented programming and core Java certification</div>
-          </article>
+              <p class="cert-meta">NPTEL · Score: 81%</p>
+            </button>
 
-          <article class="card card--interactive cert-card" data-reveal>
-            <div>
-              <div class="cert-top">
-                <span class="cert-issuer">NPTEL</span>
-                <span class="cert-score">Score: 72%</span>
+            <button
+              class="cert-card"
+              type="button"
+              data-cert-card
+              data-cert-src="assets/certificates/nptel-industry40.svg"
+              data-cert-title="Introduction to Industry 4.0 and Industrial Internet of Things"
+              data-cert-meta="NPTEL · Score: 72%"
+            >
+              <div class="cert-thumb">
+                <img src="assets/certificates/nptel-industry40.svg" alt="NPTEL Introduction to Industry 4.0 and Industrial Internet of Things certificate">
               </div>
               <h3 class="cert-title">Introduction to Industry 4.0 and Industrial Internet of Things</h3>
-            </div>
-            <div class="cert-meta">Connected industrial systems and IoT fundamentals</div>
-          </article>
+              <p class="cert-meta">NPTEL · Score: 72%</p>
+            </button>
 
-          <article class="card card--interactive cert-card" data-reveal>
-            <div>
-              <div class="cert-top">
-                <span class="cert-issuer">AWS</span>
-                <span class="cert-score">Completed</span>
+            <button
+              class="cert-card"
+              type="button"
+              data-cert-card
+              data-cert-src="assets/certificates/aws-ml-ai.svg"
+              data-cert-title="Fundamentals of Machine Learning and Artificial Intelligence"
+              data-cert-meta="AWS · Completed"
+            >
+              <div class="cert-thumb">
+                <img src="assets/certificates/aws-ml-ai.svg" alt="AWS Fundamentals of Machine Learning and Artificial Intelligence certificate">
               </div>
               <h3 class="cert-title">Fundamentals of Machine Learning and Artificial Intelligence</h3>
-            </div>
-            <div class="cert-meta">Foundational ML and AI concepts on cloud platforms</div>
-          </article>
+              <p class="cert-meta">AWS · Completed</p>
+            </button>
 
-          <article class="card card--interactive cert-card" data-reveal>
-            <div>
-              <div class="cert-top">
-                <span class="cert-issuer">NPTEL</span>
-                <span class="cert-score">Score: 54%</span>
+            <button
+              class="cert-card"
+              type="button"
+              data-cert-card
+              data-cert-src="assets/certificates/nptel-nlp.svg"
+              data-cert-title="Natural Language Processing"
+              data-cert-meta="NPTEL · Score: 54%"
+            >
+              <div class="cert-thumb">
+                <img src="assets/certificates/nptel-nlp.svg" alt="NPTEL Natural Language Processing certificate">
               </div>
               <h3 class="cert-title">Natural Language Processing</h3>
+              <p class="cert-meta">NPTEL · Score: 54%</p>
+            </button>
+          </div>
+
+          <div class="cert-controls-row">
+            <div class="cert-progress-track" aria-hidden="true">
+              <div class="cert-progress-fill" data-cert-progress></div>
             </div>
-            <div class="cert-meta">Text processing and language modeling fundamentals</div>
-          </article>
+            <div class="cert-nav-buttons">
+              <button class="cert-nav-btn" type="button" data-cert-prev aria-label="Scroll certifications left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="cert-nav-btn" type="button" data-cert-next aria-label="Scroll certifications right">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="section-actions" data-reveal>
@@ -217,6 +254,24 @@
         </div>
       </div>
     </section>
+
+    <div class="cert-modal" data-cert-modal role="dialog" aria-modal="true" aria-labelledby="cert-modal-heading" hidden>
+      <div class="cert-modal-dialog">
+        <div class="cert-modal-header">
+          <div>
+            <h3 class="cert-modal-title" id="cert-modal-heading" data-cert-modal-title></h3>
+            <p class="cert-modal-meta" data-cert-modal-meta></p>
+          </div>
+          <button class="cert-modal-close" type="button" data-cert-close aria-label="Close certificate preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <img class="cert-modal-image" data-cert-modal-img src="assets/certificates/nptel-java.svg" alt="Certificate preview">
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -235,7 +290,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="index.html#skills">Skills</a></li>
-            <li><a href="projects.html">Projects</a></li>
+            <li><a href="projects.html">My Projects</a></li>
             <li><a href="experience.html">Experience</a></li>
             <li><a href="index.html#interests">Interests</a></li>
             <li><a href="index.html#hobbies">Hobbies</a></li>
@@ -247,7 +302,7 @@
           <p class="footer-heading">Pages</p>
           <ul class="footer-list">
             <li><a href="about.html">About Page</a></li>
-            <li><a href="projects.html">Projects Page</a></li>
+            <li><a href="projects.html">My Projects Page</a></li>
             <li><a href="experience.html">Experience Page</a></li>
             <li><a href="contact.html">Contact Page</a></li>
           </ul>
@@ -258,6 +313,7 @@
           <ul class="footer-list">
             <li><a href="mailto:sakthivadivelann@gmail.com">sakthivadivelann@gmail.com</a></li>
             <li><a href="tel:+919952722531">+91 9952722531</a></li>
+            <li><a href="https://github.com/codewith-sakthi" target="_blank" rel="noopener noreferrer">github.com/codewith-sakthi</a></li>
             <li><span class="footer-muted">Dharapuram, Tiruppur</span></li>
           </ul>
         </div>

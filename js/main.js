@@ -240,6 +240,36 @@
     forms.forEach((form) => {
       const inputs = Array.from(form.querySelectorAll('input, textarea'));
       const statusBox = form.querySelector('[data-form-status]');
+      const formPanel = form.closest('.contact-form-panel') || form.parentElement;
+      const topicChips = formPanel ? Array.from(formPanel.querySelectorAll('[data-topic-chip]')) : [];
+      const charCountEl = form.querySelector('[data-char-count]');
+      const messageInput = form.elements.message;
+      const subjectInput = form.elements.subject;
+
+      topicChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          topicChips.forEach((c) => {
+            c.classList.remove('is-selected');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          chip.classList.add('is-selected');
+          chip.setAttribute('aria-pressed', 'true');
+
+          if (subjectInput) {
+            subjectInput.value = chip.getAttribute('data-topic-chip') || chip.textContent.trim();
+            setFieldError(form, subjectInput, '');
+          }
+        });
+      });
+
+      if (messageInput && charCountEl) {
+        const updateCount = () => {
+          const len = messageInput.value.trim().length;
+          charCountEl.textContent = len < 10 ? `${len} chars (min 10)` : `${len} chars`;
+        };
+        updateCount();
+        messageInput.addEventListener('input', updateCount);
+      }
 
       inputs.forEach((input) => {
         input.addEventListener('input', () => {
@@ -323,6 +353,189 @@
   }
 
   /* ------------------------------------------------------------------------
+     6. Live GitHub Profile & Repositories (https://github.com/codewith-sakthi)
+     ------------------------------------------------------------------------ */
+  async function initGitHubProfile() {
+    const containers = document.querySelectorAll('[data-github-username]');
+    if (!containers.length || typeof window.fetch !== 'function') return;
+
+    const username = containers[0].getAttribute('data-github-username');
+    if (!username) return;
+
+    try {
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=4`)
+      ]);
+
+      if (!userRes.ok) return;
+      const userData = await userRes.json();
+      const reposData = reposRes.ok ? await reposRes.json() : [];
+
+      containers.forEach((root) => {
+        const avatarWrap = root.querySelector('[data-gh-avatar]');
+        const nameEl = root.querySelector('[data-gh-name]');
+        const bioEl = root.querySelector('[data-gh-bio]');
+        const reposCountEl = root.querySelector('[data-gh-repos-count]');
+        const followersEl = root.querySelector('[data-gh-followers]');
+        const followingEl = root.querySelector('[data-gh-following]');
+        const reposListEl = root.querySelector('[data-gh-repos-list]');
+
+        if (avatarWrap && userData.avatar_url) {
+          const img = document.createElement('img');
+          img.src = userData.avatar_url;
+          img.alt = `${userData.name || username} GitHub avatar`;
+          img.loading = 'lazy';
+          avatarWrap.replaceChildren(img);
+        }
+
+        if (nameEl && userData.name) {
+          nameEl.textContent = userData.name;
+        }
+
+        if (bioEl && userData.bio) {
+          bioEl.textContent = userData.bio;
+        }
+
+        if (reposCountEl && typeof userData.public_repos === 'number') {
+          reposCountEl.textContent = String(userData.public_repos);
+        }
+
+        if (followersEl && typeof userData.followers === 'number') {
+          followersEl.textContent = String(userData.followers);
+        }
+
+        if (followingEl && typeof userData.following === 'number') {
+          followingEl.textContent = String(userData.following);
+        }
+
+        if (reposListEl && Array.isArray(reposData) && reposData.length) {
+          reposListEl.replaceChildren();
+          reposData.slice(0, 4).forEach((repo) => {
+            const card = document.createElement('a');
+            card.className = 'github-repo-card';
+            card.href = repo.html_url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+
+            const title = document.createElement('div');
+            title.className = 'github-repo-name';
+            title.textContent = repo.name;
+
+            const desc = document.createElement('p');
+            desc.className = 'github-repo-desc';
+            desc.textContent = repo.description || 'Public repository on GitHub.';
+
+            const meta = document.createElement('div');
+            meta.className = 'github-repo-meta';
+
+            const lang = document.createElement('span');
+            lang.textContent = repo.language || 'Repository';
+
+            const stars = document.createElement('span');
+            stars.textContent = `Stars: ${repo.stargazers_count ?? 0}`;
+
+            meta.append(lang, stars);
+            card.append(title, desc, meta);
+            reposListEl.appendChild(card);
+          });
+        }
+      });
+    } catch (err) {
+      // Offline or rate-limited: preserve clean profile link & fallback layout without fake numbers
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Certifications Carousel & Lightbox Preview
+     ------------------------------------------------------------------------ */
+  function initCertificationCarousels() {
+    const carousels = document.querySelectorAll('[data-cert-carousel]');
+    carousels.forEach((carousel) => {
+      const track = carousel.querySelector('[data-cert-track]');
+      const progressFill = carousel.querySelector('[data-cert-progress]');
+      const prevBtn = carousel.querySelector('[data-cert-prev]');
+      const nextBtn = carousel.querySelector('[data-cert-next]');
+      if (!track) return;
+
+      const updateProgress = () => {
+        if (!progressFill) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 2) {
+          progressFill.style.width = '100%';
+          return;
+        }
+        const visibleRatio = track.clientWidth / track.scrollWidth;
+        const scrollRatio = track.scrollLeft / maxScroll;
+        const fillPct = Math.min(100, Math.max(25, (visibleRatio + scrollRatio * (1 - visibleRatio)) * 100));
+        progressFill.style.width = `${fillPct.toFixed(1)}%`;
+      };
+
+      updateProgress();
+      track.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          track.scrollBy({ left: -310, behavior: 'smooth' });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          track.scrollBy({ left: 310, behavior: 'smooth' });
+        });
+      }
+    });
+
+    const modal = document.querySelector('[data-cert-modal]');
+    if (!modal) return;
+
+    const modalImg = modal.querySelector('[data-cert-modal-img]');
+    const modalTitle = modal.querySelector('[data-cert-modal-title]');
+    const modalMeta = modal.querySelector('[data-cert-modal-meta]');
+    const closeBtn = modal.querySelector('[data-cert-close]');
+    let lastTrigger = null;
+
+    const closeModal = () => {
+      modal.hidden = true;
+      if (lastTrigger) lastTrigger.focus();
+    };
+
+    document.querySelectorAll('[data-cert-card]').forEach((card) => {
+      card.addEventListener('click', () => {
+        lastTrigger = card;
+        if (modalImg) {
+          modalImg.src = card.getAttribute('data-cert-src') || '';
+          modalImg.alt = card.getAttribute('data-cert-title') || 'Certificate preview';
+        }
+        if (modalTitle) {
+          modalTitle.textContent = card.getAttribute('data-cert-title') || '';
+        }
+        if (modalMeta) {
+          modalMeta.textContent = card.getAttribute('data-cert-meta') || '';
+        }
+        modal.hidden = false;
+        if (closeBtn) closeBtn.focus();
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize
      ------------------------------------------------------------------------ */
   initTheme();
@@ -332,5 +545,7 @@
     initNavigation();
     initScrollReveal();
     initContactForms();
+    initGitHubProfile();
+    initCertificationCarousels();
   });
 })();
