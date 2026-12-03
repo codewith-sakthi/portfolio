@@ -7,11 +7,58 @@
 
   const TARGET_EMAIL = 'sakthivadivelann@gmail.com';
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const THEME_STORAGE_KEY = 'portfolio-theme';
 
   document.documentElement.classList.add('js-enabled');
 
   /* ------------------------------------------------------------------------
-     1. Footer Year
+     1. Theme Toggle (Light / Dark)
+     ------------------------------------------------------------------------ */
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    toggles.forEach((btn) => {
+      const isDark = theme === 'dark';
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+
+  function initTheme() {
+    let savedTheme = 'light';
+    try {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === 'dark' || stored === 'light') {
+        savedTheme = stored;
+      }
+    } catch (err) {
+      savedTheme = 'light';
+    }
+
+    applyTheme(savedTheme);
+
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Footer Year
      ------------------------------------------------------------------------ */
   function initCurrentYear() {
     const yearNodes = document.querySelectorAll('[data-current-year]');
@@ -22,7 +69,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Sticky Header Scroll State & Mobile Navigation Menu
+     3. Sticky Header, Mobile Navigation Menu & Scroll-Spy
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const header = document.getElementById('site-header');
@@ -71,14 +118,52 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && nav.classList.contains('is-open')) {
+      if (window.innerWidth > 860 && nav.classList.contains('is-open')) {
         closeMenu();
       }
     });
+
+    // Scroll-spy for single-page section links (#home, #about, etc.)
+    const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    if (sectionLinks.length && 'IntersectionObserver' in window) {
+      const sections = sectionLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      if (sections.length) {
+        const setActiveLink = (id) => {
+          sectionLinks.forEach((link) => {
+            const matches = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('is-active', matches);
+            if (matches) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+              }
+            });
+          },
+          {
+            rootMargin: '-35% 0px -55% 0px',
+            threshold: 0
+          }
+        );
+
+        sections.forEach((sec) => spyObserver.observe(sec));
+      }
+    }
   }
 
   /* ------------------------------------------------------------------------
-     3. Intersection Observer Scroll Reveal
+     4. Intersection Observer Scroll Reveal
      ------------------------------------------------------------------------ */
   function initScrollReveal() {
     const revealItems = document.querySelectorAll('[data-reveal]');
@@ -109,7 +194,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Contact Form Frontend Validation & Email-Client Submission
+     5. Contact Form Frontend Validation & Email-Client Submission
      ------------------------------------------------------------------------ */
   function setFieldError(form, input, message) {
     const errorEl = form.querySelector(`[data-error-for="${input.id}"]`);
@@ -240,6 +325,8 @@
   /* ------------------------------------------------------------------------
      Initialize
      ------------------------------------------------------------------------ */
+  initTheme();
+
   document.addEventListener('DOMContentLoaded', () => {
     initCurrentYear();
     initNavigation();
