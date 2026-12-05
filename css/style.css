@@ -598,13 +598,15 @@ ol {
 }
 
 .profile-frame--photo {
-  padding: 10px;
+  padding: 12px;
 }
 
 .profile-frame img {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 100%;
   object-fit: cover;
+  object-position: center 15%;
   border-radius: var(--radius-md);
 }
 
@@ -1866,15 +1868,15 @@ ol {
 .site-footer {
   background-color: var(--footer-bg);
   color: var(--footer-text);
-  padding-block: 56px 28px;
+  padding-block: 44px 24px;
   border-top: 1px solid #1E293B;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
-  gap: 36px;
-  padding-bottom: 40px;
+  grid-template-columns: 1.35fr 0.95fr 1fr;
+  gap: 32px;
+  padding-bottom: 30px;
   border-bottom: 1px solid rgba(248, 250, 252, 0.14);
 }
 
