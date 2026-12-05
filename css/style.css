@@ -1186,33 +1186,8 @@ ol {
   margin-bottom: 18px;
 }
 
-.contrib-heatmap {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  gap: 5px;
-  margin-bottom: 18px;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-}
-
-.contrib-cell {
-  aspect-ratio: 1 / 1;
-  border-radius: 3px;
-  background-color: var(--bg-muted);
-}
-
-.contrib-cell--l1 {
-  background-color: var(--accent-border);
-}
-
-.contrib-cell--l2 {
-  background-color: #60A5FA;
-}
-
-.contrib-cell--l3 {
-  background-color: var(--accent);
+.github-stats-section {
+  margin-bottom: 24px;
 }
 
 .github-stat-list {

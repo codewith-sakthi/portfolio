@@ -353,25 +353,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Live GitHub Profile & Repositories (https://github.com/codewith-sakthi)
+     6. Live GitHub Profile & Top 4 Repositories
      ------------------------------------------------------------------------ */
   async function initGitHubProfile() {
     const containers = document.querySelectorAll('[data-github-username]');
-    if (!containers.length || typeof window.fetch !== 'function') return;
+    if (!containers.length) return;
 
     const username = containers[0].getAttribute('data-github-username');
     if (!username) return;
 
-    try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
-        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=4`)
-      ]);
+    const cacheKey = `gh-profile-${username}`;
+    const cacheMaxAgeMs = 6 * 60 * 60 * 1000;
 
-      if (!userRes.ok) return;
-      const userData = await userRes.json();
-      const reposData = reposRes.ok ? await reposRes.json() : [];
-
+    const applyUserAndRepos = (userData, reposData) => {
+      if (!userData) return;
       containers.forEach((root) => {
         const avatarWrap = root.querySelector('[data-gh-avatar]');
         const nameEl = root.querySelector('[data-gh-name]');
@@ -389,22 +384,15 @@
           avatarWrap.replaceChildren(img);
         }
 
-        if (nameEl && userData.name) {
-          nameEl.textContent = userData.name;
-        }
-
-        if (bioEl && userData.bio) {
-          bioEl.textContent = userData.bio;
-        }
+        if (nameEl && userData.name) nameEl.textContent = userData.name;
+        if (bioEl && userData.bio) bioEl.textContent = userData.bio;
 
         if (reposCountEl && typeof userData.public_repos === 'number') {
           reposCountEl.textContent = String(userData.public_repos);
         }
-
         if (followersEl && typeof userData.followers === 'number') {
           followersEl.textContent = String(userData.followers);
         }
-
         if (followingEl && typeof userData.following === 'number') {
           followingEl.textContent = String(userData.following);
         }
@@ -441,8 +429,47 @@
           });
         }
       });
+    };
+
+    try {
+      const cachedRaw = localStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.user) applyUserAndRepos(cached.user, cached.repos || []);
+        if (cached && Date.now() - cached.ts < cacheMaxAgeMs) {
+          return;
+        }
+      }
     } catch (err) {
-      // Offline or rate-limited: preserve clean profile link & fallback layout without fake numbers
+      // Ignore storage parsing errors
+    }
+
+    if (typeof window.fetch !== 'function') return;
+
+    try {
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`),
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=4`)
+      ]);
+      if (userRes.ok) {
+        const liveUser = await userRes.json();
+        const liveRepos = reposRes.ok ? await reposRes.json() : [];
+        applyUserAndRepos(liveUser, liveRepos);
+        try {
+          localStorage.setItem(
+            cacheKey,
+            JSON.stringify({
+              ts: Date.now(),
+              user: liveUser,
+              repos: liveRepos
+            })
+          );
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+    } catch (err) {
+      // GitHub REST API rate-limited or offline: keep verified static baseline
     }
   }
 
