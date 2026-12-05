@@ -536,6 +536,52 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Cursor-Interactive 3D Tilt Profile Card
+     ------------------------------------------------------------------------ */
+  function initProfileTilt() {
+    const cards = document.querySelectorAll('[data-tilt-card]');
+    if (!cards.length) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReducedMotion || !supportsHover) return;
+
+    cards.forEach((card) => {
+      let frameId = null;
+
+      const resetCard = () => {
+        if (frameId) {
+          cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+        card.classList.remove('is-tilting');
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      };
+
+      card.addEventListener('mousemove', (event) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const relX = (event.clientX - rect.left) / rect.width;
+        const relY = (event.clientY - rect.top) / rect.height;
+        const rotateY = (relX - 0.5) * 16;
+        const rotateX = (0.5 - relY) * 14;
+
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = requestAnimationFrame(() => {
+          card.classList.add('is-tilting');
+          card.style.setProperty('--pointer-x', `${(relX * 100).toFixed(1)}%`);
+          card.style.setProperty('--pointer-y', `${(relY * 100).toFixed(1)}%`);
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.02)`;
+        });
+      });
+
+      card.addEventListener('mouseleave', resetCard);
+      card.addEventListener('blur', resetCard);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize
      ------------------------------------------------------------------------ */
   initTheme();
@@ -547,5 +593,6 @@
     initContactForms();
     initGitHubProfile();
     initCertificationCarousels();
+    initProfileTilt();
   });
 })();
