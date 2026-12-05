@@ -769,17 +769,59 @@ ol {
 }
 
 .about-visual-card {
+  display: block;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-light);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.about-visual-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
 }
 
 .about-visual-card img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.about-visual-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  color: var(--ink-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.about-visual-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.about-visual-bar-left svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.about-visual-bar-action {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .about-role-heading {
